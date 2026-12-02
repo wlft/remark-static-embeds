@@ -1,0 +1,74 @@
+{
+  "name": "remark-static-embeds",
+  "version": "0.1.0",
+  "description": "Deterministic rich URL & forge embeds for remark and Astro (Open Graph, GitHub, GitLab, Codeberg, Gitea, Forgejo, X, and Discord Component Embeds).",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.10.0"
+  },
+  "files": [
+    "bin",
+    "src",
+    "styles",
+    "types",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./remark": {
+      "types": "./types/remark.d.ts",
+      "import": "./src/remark.mjs"
+    },
+    "./astro": {
+      "types": "./types/astro.d.ts",
+      "import": "./src/astro.mjs"
+    },
+    "./client/x-posts": {
+      "types": "./types/client-x-posts.d.ts",
+      "import": "./src/client/x-posts.mjs"
+    },
+    "./client/fit-topics": {
+      "types": "./types/client-fit-topics.d.ts",
+      "import": "./src/client/fit-topics.mjs"
+    },
+    "./styles.css": "./styles/embeds.css"
+  },
+  "bin": {
+    "remark-static-embeds": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "remark",
+    "remark-plugin",
+    "unified",
+    "astro",
+    "embeds",
+    "opengraph",
+    "github",
+    "gitlab",
+    "codeberg",
+    "forgejo",
+    "gitea",
+    "discord",
+    "markdown"
+  ],
+  "dependencies": {
+    "hast-util-from-html": "^2.0.3",
+    "hastscript": "^9.0.3",
+    "remark-directive": "^4.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0"
+  },
+  "devDependencies": {
+    "rehype-stringify": "^10.0.1"
+  }
+}

@@ -1,0 +1,502 @@
+/* Opt-in default styles for remark-static-embeds.
+ * Theme with --embed-bg, --embed-surface, --embed-border, --embed-text,
+ * --embed-heading, --embed-muted, and --embed-accent. */
+
+.github-card {
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  margin-block: 1.5rem;
+  padding: 1.1rem;
+  border: 1px solid var(--embed-border, rgba(128, 128, 128, .28));
+  border-radius: .75rem;
+  background: var(--embed-bg, rgba(128, 128, 128, .08));
+  color: var(--embed-text, inherit);
+  text-decoration: none;
+  transition: border-color 160ms ease;
+}
+
+.github-card:is(:hover, :focus-visible) {
+  border-color: var(--embed-accent, currentColor);
+  text-decoration: none;
+}
+
+.github-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+
+.github-card-name {
+  min-width: 0;
+  flex: 1 1 10rem;
+  overflow-wrap: anywhere;
+}
+
+.github-card-name strong {
+  color: var(--embed-heading, inherit);
+}
+
+.github-card-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  font-size: .75rem;
+}
+
+.github-card-avatar:is([data-owner-type="Organization"], [data-owner-type="Bot"]) {
+  border-radius: 0;
+}
+
+.github-card-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.github-card-provider,
+.github-card-stats {
+  font-size: .8rem;
+  color: var(--embed-muted, inherit);
+}
+
+.github-card-provider {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--embed-heading, inherit);
+}
+
+.github-card-description {
+  font-size: .9rem;
+}
+
+.github-card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  gap: .4rem 1rem;
+}
+
+.github-card-stats:empty {
+  display: none;
+}
+
+.github-card-stats > span {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.github-card-stats svg {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.github-card-footer {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+}
+
+.github-card-dates {
+  display: flex;
+  flex-direction: column;
+  margin-left: auto;
+  text-align: right;
+  font-size: .75rem;
+  color: var(--embed-muted, inherit);
+}
+
+.github-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+}
+
+.github-card-heading-end {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  max-width: 100%;
+  margin-left: auto;
+}
+
+.github-card-badges,
+.github-card-topics {
+  display: flex;
+  gap: .4rem;
+  font-size: .75rem;
+}
+
+.github-card-badges {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+}
+
+.github-card-badges > span {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  color: var(--embed-muted, inherit);
+}
+
+.github-card-topics {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.github-card-topics > span {
+  flex: 0 0 auto;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: .1rem .55rem;
+  border-radius: 1rem;
+  background: var(--embed-surface, rgba(128, 128, 128, .14));
+  color: var(--embed-accent, inherit);
+}
+
+.github-card-topics > [hidden] {
+  display: none;
+}
+
+.github-card-badges:empty,
+.github-card-topics:empty,
+.github-card-dates:empty {
+  display: none;
+}
+
+.url-embed {
+  margin: 1.5rem 0;
+  border: 1px solid var(--embed-border, rgba(128, 128, 128, .28));
+  border-radius: .75rem;
+  background: var(--embed-bg, rgba(128, 128, 128, .08));
+  overflow: hidden;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.url-embed a {
+  text-decoration: none;
+}
+
+.url-embed-rich {
+  border-left: 3px solid var(--embed-accent, currentColor);
+}
+
+.url-embed-og {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .75rem;
+  padding: 1rem;
+}
+
+.url-embed-site {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--embed-muted, inherit);
+  font-size: .75rem;
+}
+
+.url-embed-favicon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  border-radius: .15rem;
+}
+
+.url-embed-title {
+  align-self: start;
+  color: var(--embed-accent, inherit);
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: color 160ms ease;
+}
+
+.url-embed-title:is(:hover, :focus-visible) {
+  color: var(--embed-heading, inherit);
+}
+
+.url-embed-description {
+  color: var(--embed-text, inherit);
+}
+
+.url-embed-components {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  padding: 1rem;
+}
+
+.url-embed-text > :first-child {
+  margin-top: 0;
+}
+
+.url-embed-text > :last-child {
+  margin-bottom: 0;
+}
+
+.url-embed-text p {
+  margin: 0;
+}
+
+.url-embed-text p + p {
+  margin-top: .65rem;
+}
+
+.url-embed-text :is(ul, ol) {
+  margin-block: .5rem;
+}
+
+.url-embed-text blockquote {
+  margin: 0;
+  padding: 0 .75rem;
+  border-left: 4px solid var(--embed-border, rgba(128, 128, 128, .28));
+  line-height: 1.45;
+}
+
+.url-embed-heading {
+  font-weight: 700;
+  color: var(--embed-heading, inherit);
+  line-height: 1.35;
+  margin-block: .6rem;
+}
+
+.url-embed-h1 {
+  font-size: 1.3rem;
+}
+
+.url-embed-h2 {
+  font-size: 1.15rem;
+}
+
+.url-embed-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.url-embed-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .7rem;
+  border: 1px solid var(--embed-border, rgba(128, 128, 128, .28));
+  border-radius: .4rem;
+  background: var(--embed-surface, rgba(128, 128, 128, .14));
+  color: var(--embed-text, inherit);
+  font-size: .8rem;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.url-embed-button:is(:hover, :focus-visible) {
+  border-color: var(--embed-accent, currentColor);
+}
+
+.url-embed-button[aria-disabled] {
+  opacity: .5;
+}
+
+.url-embed-emoji {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  object-fit: contain;
+  vertical-align: -.2em;
+  border-radius: 0;
+}
+
+.url-embed-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .5rem;
+}
+
+.url-embed-media {
+  margin: 0;
+  min-width: 0;
+}
+
+.url-embed-media img,
+.url-embed-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.url-embed-section {
+  display: flex;
+  align-items: start;
+  gap: 1rem;
+}
+
+.url-embed-section-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.url-embed-thumbnail {
+  width: 5rem;
+  height: 5rem;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.url-embed-separator {
+  height: 1px;
+  background: var(--embed-border, rgba(128, 128, 128, .28));
+}
+
+.url-embed-separator[data-divider="false"] {
+  background: transparent;
+}
+
+.url-embed-separator[data-spacing="2"] {
+  margin-block: .5rem;
+}
+
+.url-embed-spoiler summary {
+  cursor: pointer;
+  color: var(--embed-muted, inherit);
+}
+
+.url-embed-external {
+  flex-shrink: 0;
+  margin-left: .1rem;
+  opacity: .8;
+}
+
+.github-page-embed,
+.gitlab-page-embed,
+.codeberg-page-embed,
+.forge-page-embed {
+  overflow-wrap: anywhere;
+}
+
+.github-page-heading {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-width: 0;
+}
+
+.github-page-avatar {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.github-page-avatar:is([data-owner-type="Organization"], [data-owner-type="Bot"]) {
+  border-radius: 0;
+}
+
+.github-page-repository {
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: start;
+  gap: .1rem;
+}
+
+.github-page-repository strong {
+  color: var(--embed-heading, inherit);
+  font-size: .9rem;
+}
+
+.github-page-logo {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--embed-heading, inherit);
+}
+
+.github-page-context,
+.github-page-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .75rem;
+  color: var(--embed-muted, inherit);
+  font-size: .75rem;
+}
+
+.github-page-badges > span {
+  padding: .15rem .5rem;
+  border: 1px solid var(--embed-border, rgba(128, 128, 128, .28));
+  border-radius: .4rem;
+}
+
+.github-page-destination {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  align-self: start;
+  font-size: .8rem;
+}
+
+.x-post-embed {
+  margin-block: 1.5rem;
+  min-height: 12rem;
+}
+
+.x-post-fallback {
+  margin: 0;
+}
+
+.x-post-embed[data-loaded="true"] > .x-post-fallback {
+  display: none;
+}
+
+.x-post-widget iframe {
+  aspect-ratio: auto;
+  margin: 0;
+}
+
+.embed-load-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .6rem;
+  padding: .4rem .8rem;
+  border: 1px solid var(--embed-border, rgba(128, 128, 128, .28));
+  border-radius: .45rem;
+  background: var(--embed-surface, rgba(128, 128, 128, .14));
+  color: var(--embed-text, inherit);
+  font: 500 .8rem/1.4 inherit;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.embed-load-button:is(:hover, :focus-visible) {
+  border-color: var(--embed-accent, currentColor);
+}
+
+.embed-load-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.embed-load-button[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .github-card,
+  .url-embed-title,
+  .url-embed-button,
+  .embed-load-button {
+    transition: none;
+  }
+}
