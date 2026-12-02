@@ -1,6 +1,5 @@
-/* Opt-in default styles for remark-static-embeds.
- * Theme with --embed-bg, --embed-surface, --embed-border, --embed-text,
- * --embed-heading, --embed-muted, and --embed-accent. */
+/* Opt-in default styles.
+ * Theme with --embed-bg, --embed-surface, --embed-border, --embed-text, --embed-heading, --embed-muted, and --embed-accent. */
 
 .github-card {
   display: flex;
